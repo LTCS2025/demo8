@@ -1,0 +1,211 @@
+<!doctype html><html lang='pl'><head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legal Tech Contracting System</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+<style>
+  :root{--bg:#0b132b;--border:#1e293b;--text:#e7ecf2;--accent:#22c55e;--accent-2:#0ea5e9;--accent-3:#8b5cf6}
+  body{background:#0b132b;background-image:linear-gradient(180deg,#0b132b 0%, #0e1a36 100%);color:#e7ecf2;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,"Noto Sans",Arial,"Helvetica Neue",sans-serif;margin:0}
+  .header{position:sticky;top:0;z-index:5;background:rgba(10,16,32,0.82);border-bottom:1px solid var(--border)}
+  .header .wrap{max-width:1100px;margin:0 auto;display:flex;gap:16px;align-items:center;padding:14px 20px}
+  .brand{display:flex;gap:12px;font-weight:800;color:#f8fafc}
+  .brand .logo{width:28px;height:28px;border-radius:8px;background: radial-gradient(100% 100% at 0% 0%, #22c55e 0%, #0ea5e9 100%)}
+  .nav{margin-left:auto;display:flex;gap:16px}
+  .nav a{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.06);color:#e7ecf2;font-weight:600;text-decoration:none}
+  .container{max-width:1100px;margin:0 auto;padding:30px 20px}
+  .hero{margin:24px 0;background:linear-gradient(180deg,rgba(34,197,94,0.09),rgba(14,165,233,0.07));border:1px solid var(--border);border-radius:14px;padding:22px}
+  .card{background:#12182b;border:1px solid var(--border);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 6px 18px rgba(0,0,0,0.28)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;font-weight:800;letter-spacing:.02em;text-decoration:none;border:1px solid rgba(255,255,255,.08);
+       background:linear-gradient(180deg,#22c55e 0%, #159947 90%);color:#062012}
+  .btn.secondary{background:linear-gradient(180deg,#38bdf8 0%, #0ea5e9 90%);color:#061622}
+  .btn.tertiary{background:linear-gradient(180deg,#8b5cf6 0%, #6d28d9 90%);color:#160a33}
+  .preview{background:#0a1225;border:1px dashed #23324b;border-radius:12px;padding:16px;white-space:pre-wrap}
+</style>
+</head><body><div class='header'><div class='wrap'><div class='brand'><div class='logo'></div> Legal Tech Contracting System</div><div class='nav'><a href='./index.html'>Start</a><a href='./generate.html'>Generator</a><a href='./review.html'>Ryzyka</a><a href='./editor.html'>Edycja</a><a href='./sign.html'>Podpis</a><a href='./report.html'>Raport DD</a><a href='./payment.html'>Płatność</a></div></div></div><div class='container'>
+<h1>Generator umów</h1>
+<div class="card">
+  <label>Typ umowy</label>
+  <select id="docType">
+    <option value="NDA">NDA (Twoja wersja)</option>
+    <option value="ZLECENIE">Umowa zlecenia (Twoja wersja)</option>
+  </select>
+</div>
+<div class="card" id="ndaForm">
+  <h2>NDA – dane</h2>
+  <div class="grid">
+    <div><label>Data</label><input name="date"></div>
+    <div><label>Miejsce</label><input name="place" placeholder="np. Warszawa"></div>
+    <div><label>Okres poufności (lata)</label><input name="term_years" type="number" value="5" min="1"></div>
+    <div><label>Kara (PLN)</label><input name="penalty_pln" type="text" value="50000"></div>
+    <div><label>Kara (słownie)</label><input name="penalty_words" type="text" value="pięćdziesiąt tysięcy"></div>
+  </div>
+  <h3>Strona A</h3>
+  <div class="grid">
+    <div><label>Nazwa</label><input name="a_name"></div>
+    <div><label>Forma prawna</label><input name="a_legal_form" value="spółka z ograniczoną odpowiedzialnością"></div>
+    <div><label>Siedziba</label><input name="a_city"></div>
+    <div><label>Sąd</label><input name="a_court" placeholder="Sąd Rejonowy w ..."></div>
+    <div><label>Wydział</label><input name="a_department" placeholder="Wydział ... Gospodarczy"></div>
+    <div><label>KRS</label><input name="a_krs" pattern="\d{10}" placeholder="10 cyfr"></div>
+    <div><label>NIP</label><input name="a_nip" pattern="\d{10}" placeholder="10 cyfr"></div>
+    <div><label>Kapitał</label><input name="a_capital" placeholder="np. 5 000,00 zł"></div>
+    <div><label>Prezes Zarządu</label><input name="a_ceo"></div>
+  </div>
+  <h3>Strona B</h3>
+  <div class="grid">
+    <div><label>Nazwa</label><input name="b_name"></div>
+    <div><label>Forma prawna</label><input name="b_legal_form" value="spółka z ograniczoną odpowiedzialnością"></div>
+    <div><label>Siedziba</label><input name="b_city"></div>
+    <div><label>Sąd</label><input name="b_court"></div>
+    <div><label>Wydział</label><input name="b_department"></div>
+    <div><label>KRS</label><input name="b_krs" pattern="\d{10}" placeholder="10 cyfr"></div>
+    <div><label>NIP</label><input name="b_nip" pattern="\d{10}" placeholder="10 cyfr"></div>
+    <div><label>Kapitał</label><input name="b_capital" placeholder="np. 5 000,00 zł"></div>
+    <div><label>Prezes Zarządu</label><input name="b_ceo"></div>
+  </div>
+  <label>Zakres współpracy</label><input name="cooperation_scope" placeholder="np. stworzenie rozwiązań technicznych...">
+</div>
+<div class="card" id="zlecForm" style="display:none">
+  <h2>Umowa zlecenia – dane</h2>
+  <div class="grid">
+    <div><label>Miejsce</label><input name="place" placeholder="np. Warszawa"></div>
+    <div><label>Data</label><input name="date" type="date"></div>
+  </div>
+  <h3>Strona A – Dający Zlecenie</h3>
+  <div class="grid">
+    <div><label>Nazwa</label><input name="a_name"></div>
+    <div><label>Miasto</label><input name="a_city"></div>
+    <div><label>Ulica</label><input name="a_street"></div>
+    <div><label>Sąd</label><input name="a_court"></div>
+    <div><label>Wydział</label><input name="a_department"></div>
+    <div><label>KRS</label><input name="a_krs" pattern="\d{10}"></div>
+    <div><label>NIP</label><input name="a_nip" pattern="\d{10}"></div>
+    <div><label>REGON</label><input name="a_regon" pattern="\d{9,14}"></div>
+    <div><label>Kapitał</label><input name="a_capital"></div>
+    <div><label>Reprezentacja – tytuł</label><input name="a_rep_title" value="Prezes Zarządu"></div>
+    <div><label>Reprezentacja – imię i nazwisko</label><input name="a_rep_name"></div>
+  </div>
+  <h3>Strona B – Przyjmujący Zlecenie</h3>
+  <div class="grid">
+    <div><label>Nazwa</label><input name="b_name"></div>
+    <div><label>Miasto</label><input name="b_city"></div>
+    <div><label>Ulica</label><input name="b_street"></div>
+    <div><label>Sąd</label><input name="b_court"></div>
+    <div><label>KRS</label><input name="b_krs" pattern="\d{10}"></div>
+    <div><label>NIP</label><input name="b_nip" pattern="\d{10}"></div>
+    <div><label>REGON</label><input name="b_regon" pattern="\d{9,14}"></div>
+    <div><label>Reprezentacja – tytuł</label><input name="b_rep_title" value="Wspólnik"></div>
+    <div><label>Reprezentacja – imię i nazwisko</label><input name="b_rep_name"></div>
+  </div>
+  <h3>Zakres i wykonanie</h3>
+  <div class="grid">
+    <div><label>Opis inwestycji/projektu</label><input name="project_desc"></div>
+    <div><label>Lista wspólników</label><input name="b_partners_list"></div>
+    <div><label>Wykonawca 1</label><input name="b_exec_1"></div>
+    <div><label>Wykonawca 2</label><input name="b_exec_2"></div>
+  </div>
+  <h3>Wynagrodzenie</h3>
+  <div class="grid">
+    <div><label>Miesięcznie (PLN)</label><input name="fee_monthly_pln" type="number" min="0" step="1"></div>
+    <div><label>Miesięcznie (słownie)</label><input name="fee_monthly_words"></div>
+    <div><label>Godzin w ryczałcie</label><input name="fee_hours_included" type="number" min="0"></div>
+    <div><label>Stawka godz. (PLN)</label><input name="fee_hourly_pln" type="number" min="0"></div>
+    <div><label>Stawka godz. (słownie)</label><input name="fee_hourly_words"></div>
+    <div><label>Dzień raportu godzin</label><input name="hours_report_day" type="number" min="1" max="31" value="5"></div>
+    <div><label>Opis zwyczajowego zaangaż.</label><input name="expected_effort_desc"></div>
+  </div>
+  <h3>Okres/poufność</h3>
+  <div class="grid">
+    <div><label>Rodzaj okresu</label><input name="term_type" value="nieokreślony"></div>
+    <div><label>Okres wypowiedzenia (mies.)</label><input name="termination_months" type="number" value="1" min="0"></div>
+    <div><label>Ważne powody</label><input name="important_causes"></div>
+    <div><label>Zakres informacji poufnych</label><input name="confidential_scope"></div>
+    <div><label>Jurysdykcja</label><input name="jurisdiction" placeholder="np. Warszawa"></div>
+  </div>
+</div>
+<div class="card">
+  <h3>Załączniki (opcjonalnie)</h3>
+  <input id="att" type="file" multiple>
+  <div class="small">W demo nazwy/rozmiary będą w raporcie; pliki nie są wysyłane.</div>
+</div>
+<div class="card">
+  <button class="btn" id="gen">Generuj umowę</button>
+  <a class="btn secondary" href="./review.html">Przejdź do przeglądu ryzyk →</a>
+</div>
+<div class="card">
+  <h3>Podgląd</h3>
+  <pre id="preview" class="preview"></pre>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
+<script id="tmpl-nda" type="text/template">UMOWA O ZACHOWANIU POUFNOŚCI
+zawarta w dniu {{date}} w {{place}}
+
+Umowę zawierają:
+{{a_name}} {{a_legal_form}} z siedzibą w {{a_city}}, {{a_court}}, {{a_department}}, KRS {{a_krs}}, NIP {{a_nip}}, kapitał {{a_capital}}, reprezentowana przez Prezesa Zarządu {{a_ceo}} – „Spółka”
+oraz
+{{b_name}} {{b_legal_form}} z siedzibą w {{b_city}}, {{b_court}}, {{b_department}}, KRS {{b_krs}}, NIP {{b_nip}}, kapitał {{b_capital}}, reprezentowana przez Prezesa Zarządu {{b_ceo}} – „Kontrahent”.
+
+[Definicje i zakres]
+Strony deklarują współpracę w zakresie {{cooperation_scope}}. Kontrahent może uzyskać dostęp do Informacji Poufnych.
+
+[Obowiązek poufności]
+Okres poufności: {{term_years}} lata.
+Kara umowna: {{penalty_pln}} PLN ({{penalty_words}}).
+
+[Jurysdykcja i końcowe]
+Sąd właściwy dla siedziby Spółki. Zmiany w formie pisemnej.
+Załączniki: {{attachments}}
+</script>
+<script id="tmpl-zlec" type="text/template">UMOWA ZLECENIA
+zawarta w {{place}} w dniu {{date}}
+
+Dający Zlecenie: {{a_name}}, {{a_city}}, ul. {{a_street}}, KRS {{a_krs}}, NIP {{a_nip}}, REGON {{a_regon}}, kapitał {{a_capital}}, reprezentowany przez {{a_rep_title}} {{a_rep_name}}.
+Przyjmujący Zlecenie: {{b_name}}, {{b_city}}, ul. {{b_street}}, KRS {{b_krs}}, NIP {{b_nip}}, REGON {{b_regon}}, reprezentowany przez {{b_rep_title}} {{b_rep_name}}.
+
+§ Przedmiot: doradztwo dotyczące {{project_desc}}.
+§ Wykonanie przez: {{b_exec_1}}, {{b_exec_2}}.
+§ Wynagrodzenie: {{fee_monthly_pln}} PLN ({{fee_monthly_words}}) / m-c; godziny w ryczałcie: {{fee_hours_included}}; stawka godz.: {{fee_hourly_pln}} PLN ({{fee_hourly_words}}); raport do dnia {{hours_report_day}}.
+§ Poufność: {{confidential_scope}}.
+§ Czas trwania: {{term_type}}; wypowiedzenie: {{termination_months}} mies.; ważne powody: {{important_causes}}.
+§ Jurysdykcja: {{jurisdiction}}.
+Załączniki: {{attachments}}
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  try{
+    console.log('[LTCS] Generator init');
+    const docTypeSel = document.getElementById('docType');
+    const ndaForm = document.getElementById('ndaForm');
+    const zlecForm = document.getElementById('zlecForm');
+    function swap(){ const t = docTypeSel.value; ndaForm.style.display=(t==='NDA')?'block':'none'; zlecForm.style.display=(t==='ZLECENIE')?'block':'none'; }
+    docTypeSel.onchange = swap; swap();
+    function collect(scope){ const inputs = scope.querySelectorAll('input,select,textarea'); const o={}; inputs.forEach(el=>{ if (el.name) o[el.name]=el.value; }); return o; }
+    function loadTemplate(t){ const id=(t==='NDA')?'tmpl-nda':'tmpl-zlec'; const node=document.getElementById(id); return node?node.textContent:''; }
+    document.getElementById('gen').onclick = function(){
+      try{
+        const t = docTypeSel.value;
+        const form = (t==='NDA')?ndaForm:zlecForm;
+        const meta = collect(form);
+        const files = document.getElementById('att').files;
+        const atts = []; for (let i=0;i<files.length;i++){ atts.push({name:files[i].name,size:files[i].size,type:files[i].type}); }
+        meta.attachments = (atts.length? atts.map((x,i)=> (i+1)+') '+x.name).join('\n') : '—');
+        const tmpl = loadTemplate(t);
+        const text = Mustache.render(tmpl, meta);
+        document.getElementById('preview').textContent = text;
+        localStorage.setItem('ltcs_doc_type', t);
+        localStorage.setItem('ltcs_doc_meta', JSON.stringify(meta));
+        localStorage.setItem('ltcs_doc_text_original', text);
+        localStorage.removeItem('ltcs_doc_text_edited');
+        localStorage.setItem('ltcs_attachments', JSON.stringify(atts));
+        alert('Wygenerowano. Przejdź do: Przegląd ryzyk →');
+      }catch(err){ console.error('GEN_ERR', err); alert('Błąd generatora: '+(err.message||err)); }
+    };
+  }catch(e){ console.error('INIT_ERR', e); }
+});
+</script>
+</div><div class='footer'>© 2025 LTCS • Demo • Wszystkie prawa zastrzeżone</div></body></html>
